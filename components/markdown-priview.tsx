@@ -25,14 +25,14 @@ export function MarkdownPreview({
       ref={previewRef as React.LegacyRef<HTMLDivElement>}
       onScroll={onScroll}
       className={`markdown-preview markdown-body overflow-y-auto h-full ${className}`}
-      role="article"
+      role = "article"
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw, rehypeSanitize]}
+        rehypePlugins={[rehypeRaw,rehypeSanitize]}
       >
-        {content}
+        {content }
       </ReactMarkdown>
     </div>
-  );
+   )
 }
