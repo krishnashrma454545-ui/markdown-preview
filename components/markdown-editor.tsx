@@ -6,7 +6,7 @@ import { githubLight, githubDark } from '@uiw/codemirror-theme-github';
 
 type MarkdownEditorProps = {
   value: string,
-  onChange: (value: string) => void;
+  onChange?: (value: string) => void;
   onScroll?: () => void;
   isDark: boolean;
   scrollContainerRef?: React.RefObject<HTMLDivElement | null>;
