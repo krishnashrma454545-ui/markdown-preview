@@ -39,7 +39,7 @@ export function MarkdownEditor({
 
   const handleChange = useCallback(
     (val : string) => {
-    onChange(val);
+    onChange?.(val);
   },
   [onChange]
   );
