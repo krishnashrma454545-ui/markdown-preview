@@ -18,9 +18,9 @@ export function MarkdownEditor({
 
 }: MarkdownEditorProps)
 {
-  const wrapperRef = useRef<HTMLLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const extension = useMemo(
-    () => [lineNumbers(), markdown(), isDark ? githubDarkk : githubLight],
+    () => [markdown(), isDark ? githubDark : githubLight],
     [isDark]
   );
 
@@ -38,15 +38,17 @@ export function MarkdownEditor({
   }, [scrollContainerRef, onScroll]);
 
   const handleChange = useCallback(
-    (var : string) => {
+    (val : string) => {
     onChange(val);
   },
-  [onChanges]
+  [onChange]
   );
 
   return (
     <div ref={wrapperRef} className=
-      {`h-full overflow-hidden editor-pane ${isDark ? 'editor-pane-dark' : ''} ${className}>
+      {`h-full overflow-hidden editor-pane ${
+              isDark ? 'editor-pane-dark' : ''
+            } ${className}`}>
                  <CodeMirror
                    key={isDark ? 'dark' : 'light'}
                    value = {value}

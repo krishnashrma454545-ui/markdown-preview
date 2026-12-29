@@ -136,9 +136,82 @@ export function Toolbar({
           aria-label="Markdwon Live preview - Home"
         >
           <div className="flex h-8 w-8 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-lg md:rounded-xl  bg-gradient-to-br from-violet-500 to purple-600">
-
+            <FileText className="size-4 md:size-5 text-white"/>
           </div>
-        ></Link>
+          <div>
+            <h1 className="text-base md:text-xl font-semibold text-gray-900 dark:text-white">
+              Markdown Live Priview
+            </h1>
+            <p className="hidden text-xs md:text-sm text-gray-500 dark:text-gray-400 sm:block ">
+              Real-time markdown editor & priviewer
+            </p>
+          </div>
+
+        </Link>
+
+        <div className="flex items-center gap-1 md:gap-1 md:gap-2">
+          <button type="button" onClick={onReset} className={`${btnClass} gap-2 hidden md:inline-flex`}>
+            <RotateCcw />
+            <span className="hidden lg:inline"> Reset </span>
+          </button>
+          <button type="button" onClick={onCopy} className={`${btnClass} md:hidden`}>
+            <RotateCcw/>
+          </button>
+          <button type="button" onClick={onCopy} className={` ${btnClass} gap-2 hidden md:inline-flex`}>
+            {copyLabel === 'Copied!' ? <Check /> : <Copy />}
+            <span className="hidden lg:inline">{copyLabel}  </span>
+          </button>
+          <button type="button" onClick={onCopy} className={`${btnClass} md:hidden`}>
+            {copyLabel === 'Copied!' ? <Check /> : <Copy/> }
+          </button>
+          <button
+            type="button"
+            onClick={onExportPdf}
+            disabled={exportPdfLabel === 'Exporting..'}
+            className={`${btnClass} gap-2 hidden sm:inline-flex`}
+          >
+            <Download />
+            <span className="hidden lg:inline">{ exportPdfLabel }</span>
+          </button>
+          <div className="mx-1 hidden h-6 w-px b-grey-200 dark:bg-gray-700 sm:block" />
+          <button
+            type="button"
+            onClick={() => onToggleSyncScroll(!syncScroll)}
+            className={`${btnClass} gap-2 hidden md:inline-flex ${syncScroll ? 'text-violet-600 dark:text-violet-400' : ''}`}
+            title={syncScroll ?
+              'Sync scroll on' : 'Sync scroll off'
+            }>
+            <Link2 />
+            <span className="hidden lg:inline">Sync scroll</span>
+          </button>
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className={btnClass}
+            title={isDark ? 'Switch to light' : 'Switch to dark'}
+          >
+            {isDark ? <Sun/> : <Moon/>}
+          </button>
+          <button
+            type="button"
+            onClick={onToggleNavbar}
+            className={expandBtnClass}
+            title="Collapse navbar to see more of the editor">
+            <PanelTopClose />
+          </button>
+            {githubLink}
+        </div>
+        <div className="border-t boder-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 px-4 md:px-6 py-2">
+          <div className="flex flex-wrap items-center gap-3 md:gap-6 text-xs md:text-sm text-gray-600 dark:text-gray-400" >
+            <span>{wordCount} words</span>
+            <span>*</span>
+            <span>{charCount.toLocalString()} characters</span>
+            <span>*</span>
+            <span>{ lineCount} lines</span>
+
+            </div>
+        </div>
+
       </header>
         )
 

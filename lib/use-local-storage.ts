@@ -1,14 +1,29 @@
-'use client'
+' use client';
 
-import { useRef, useEffect, useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
+export function useLocalStorage<T>(
+  key: string,
+  initialValue: T
+): [T(value: T | ((prev: T)) => void]
+{
+  const [storage, setStored] = useState<T>(initialValue);
+  const [isHydrated, setHydrated] = useState(false);
 
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (raw != null) {
+        const parsed = JSON.parse(raw) as T;
+        setStored(parsed);
+      }
+    } catch {
 
-type MarkdownEditorProps = {
-  value: string;
-  onChange: (value: string) => void;
-  onScroll?: () => void;
-  isDark: boolean;
-  scrollContainerRef?: React.RefObject<HTMLDivElement | null>;
-  className?: string;
+    }
+    setHydrated(true);
+  }, [key]);
+
+  const setValue = useCallback(
+    (value)
+  )
 }
