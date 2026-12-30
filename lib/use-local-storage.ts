@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 export function useLocalStorage<T>(
   key: string,
   initialValue: T
-): [T(value: T | ((prev: T)) => void]
+):  [T, (value: T | ((prev: T) => T)) => void]
 {
   const [storage, setStored] = useState<T>(initialValue);
   const [isHydrated, setHydrated] = useState(false);
@@ -24,6 +24,18 @@ export function useLocalStorage<T>(
   }, [key]);
 
   const setValue = useCallback(
-    (value)
-  )
+    (value: T | ((prev: T) => T)) => {
+      if (!isHydrated) return;
+      const next = value instanceof Function ? value(stored) : value;
+      setStored(next);
+      try {
+
+      } catch {
+
+      }
+    },
+    [key, stored, isHydrated]
+  );
+
+  return [stored, setValue];
 }
