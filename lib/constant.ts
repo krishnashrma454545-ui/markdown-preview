@@ -15,8 +15,9 @@ export const DEFAULT_MARKDOWN = `# Markdown syntax guide
 
 ###### Heading 6
 
-# Emphasis
-*ltalic* and **bold**
+## Emphasis
+
+*Italic* and **bold**
 
 _You **can** combine them_
 
@@ -26,34 +27,36 @@ _You **can** combine them_
 
 * item 1
 * item 2
- * Nested
+  * Nested
 
- ### Unordered
- 1. First
- 2. Second
- 3. Third
+### Ordered
 
- ## Links & Images
- [Link Text](https://example.com)
+1. First
+2. Second
+3. Third
 
- ![Markdown](/markdown.svg "Markdown logo")
+## Links & Images
 
- ## Blockquotes
+[Link Text](https://example.com)
 
- > Markdown is a lightweight markup language with plain-text-formatting syntax.
+![Markdown](/markdown.svg "Markdown logo")
 
- ## Tables
+## Blockquotes
 
- |Left |Center | Right |
- |:--- |:----  | ----: |
- |left |center | right |
+> Markdown is a lightweight markup language with plain-text-formatting syntax.
 
- ##Code
+## Tables
 
- Inline \`code\` and a block:
+| Left | Center | Right |
+| :--- | :----: | ----: |
+| left | center | right |
 
- \`\`\`js
- const hello = 'world';
- console.log(hello);
- \`\`\`
-  `;
+## Code
+
+Inline \`code\` and a block:
+
+\`\`\`js
+const hello = 'world';
+console.log(hello);
+\`\`\`
+`;

@@ -53,7 +53,7 @@ function Github({ className = 'size-5' }: { className?: string })
 }
 
 const btnClass =
-  'inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-500 disabled:opacity-50 disabled:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0';
+  'items-center justify-center gap-2 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-500 disabled:opacity-50 disabled:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0';
 
 
 export function Toolbar({
@@ -149,26 +149,21 @@ export function Toolbar({
 
         </Link>
 
-        <div className="flex items-center gap-1 md:gap-1 md:gap-2">
-          <button type="button" onClick={onReset} className={`${btnClass} gap-2 hidden md:inline-flex`}>
+        <div className="flex items-center gap-1 md:gap-2">
+          <button type="button" onClick={onReset} className={`${btnClass} inline-flex`} aria-label="Reset">
             <RotateCcw />
-            <span className="hidden lg:inline"> Reset </span>
+            <span className="hidden lg:inline">Reset</span>
           </button>
-          <button type="button" onClick={onCopy} className={`${btnClass} md:hidden`}>
-            <RotateCcw/>
-          </button>
-          <button type="button" onClick={onCopy} className={` ${btnClass} gap-2 hidden md:inline-flex`}>
+          <button type="button" onClick={onCopy} className={`${btnClass} inline-flex`} aria-label={copyLabel}>
             {copyLabel === 'Copied!' ? <Check /> : <Copy />}
-            <span className="hidden lg:inline">{copyLabel}  </span>
-          </button>
-          <button type="button" onClick={onCopy} className={`${btnClass} md:hidden`}>
-            {copyLabel === 'Copied!' ? <Check /> : <Copy/> }
+            <span className="hidden lg:inline">{copyLabel}</span>
           </button>
           <button
             type="button"
             onClick={onExportPdf}
             disabled={exportPdfLabel === 'Exporting..'}
-            className={`${btnClass} gap-2 hidden sm:inline-flex`}
+            className={`${btnClass} hidden sm:inline-flex`}
+            aria-label={exportPdfLabel}
           >
             <Download />
             <span className="hidden lg:inline">{ exportPdfLabel }</span>
@@ -177,7 +172,7 @@ export function Toolbar({
           <button
             type="button"
             onClick={() => onToggleSyncScroll(!syncScroll)}
-            className={`${btnClass} gap-2 hidden md:inline-flex ${syncScroll ? 'text-violet-600 dark:text-violet-400' : ''}`}
+            className={`${btnClass} hidden md:inline-flex ${syncScroll ? 'text-violet-600 dark:text-violet-400' : ''}`}
             title={syncScroll ?
               'Sync scroll on' : 'Sync scroll off'
             }>
@@ -187,7 +182,7 @@ export function Toolbar({
           <button
             type="button"
             onClick={onToggleTheme}
-            className={btnClass}
+            className={`${btnClass} inline-flex`}
             title={isDark ? 'Switch to light' : 'Switch to dark'}
           >
             {isDark ? <Sun/> : <Moon/>}

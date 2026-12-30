@@ -90,7 +90,7 @@ export function ResizeableSplit({ left, right, className = '' }: ResizeableSplit
       className={`flex flex-1 min-h-0 w-full ${className}`}
     >
       <div data-pane="left"
-        className="shrink-0 min-w-0 h-full overflow-hidden"
+        className="min-w-0 h-full overflow-hidden"
         style={{ width: `${leftRatio * 100}%` }}
       >
         {left}
@@ -108,7 +108,7 @@ export function ResizeableSplit({ left, right, className = '' }: ResizeableSplit
 
       <div
         data-pane="right"
-        className="shrink-0 min-w-0 h-full overflow-hidden"
+        className="min-w-0 h-full overflow-hidden"
         style={{ width: `${(1 - leftRatio) * 100}%` }}>
         {right}
       </div>
