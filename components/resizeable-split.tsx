@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 const MIN_PANE_PX = 120;
 const DIVIDER_PX = 6;
-const DEFAULRATIO = 0.5;
+const DEFAULT_RATIO = 0.5;
 
 type ResizeableSplitProps = {
   left: React.ReactNode;
@@ -12,7 +12,7 @@ type ResizeableSplitProps = {
   className?: string;
 };
 
-export function ResizeableSplit({ left, right, classname = '' }: ResizableSplitProps) {
+export function ResizeableSplit({ left, right, className = '' }: ResizeableSplitProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [leftRatio, setLeftRatio] = useState(DEFAULT_RATIO);
   const [isDragging, setDragging] = useState(false);
@@ -21,7 +21,7 @@ export function ResizeableSplit({ left, right, classname = '' }: ResizableSplitP
   const updatePanes = useCallback((ratio: number) => {
     const leftPct = Math.max(0.1, Math.min(0.9, ratio)) * 100;
     const leftEl = containerRef.current?.querySelector('[data-pane="left"]') as HTMLElement | null;
-    const rightEl = containerRef.current?.querySelector('[data-pane"right"]') as HTMLElement | null;
+    const rightEl = containerRef.current?.querySelector('[data-pane="right"]') as HTMLElement | null;
     if (leftEl) leftEl.style.width = `${leftPct}%`;
     if (rightEl) rightEl.style.width = `${100 - leftPct}%`;
     lastRatioRef.current = ratio;
@@ -34,7 +34,7 @@ export function ResizeableSplit({ left, right, classname = '' }: ResizableSplitP
     const leftW = total * lastRatioRef.current - DIVIDER_PX / 2;
     const ratio = leftW / (total - DIVIDER_PX);
     updatePanes(ratio);
-  }, []);
+  }, [updatePanes]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -52,7 +52,7 @@ export function ResizeableSplit({ left, right, classname = '' }: ResizableSplitP
 
   const handleMouseDown = useCallback(() => setDragging(true), []);
   const handleMouseMove = useCallback(
-    (MouseEvent) => {
+    (e: MouseEvent) => {
       if (!isDragging || !containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -86,7 +86,7 @@ export function ResizeableSplit({ left, right, classname = '' }: ResizableSplitP
 
   return (
     <div
-      ref={constainerRef}
+      ref={containerRef}
       className={`flex flex-1 min-h-0 w-full ${className}`}
     >
       <div data-pane="left"

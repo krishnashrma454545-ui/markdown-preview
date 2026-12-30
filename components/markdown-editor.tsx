@@ -28,12 +28,12 @@ export function MarkdownEditor({
       if (!scrollContainerRef || !wrapperRef.current) return;
       const scroller = wrapperRef.current.querySelector('.cm-scroller');
       if (!scroller) return;
-      (scrollContainerRef as React.MutableRefObject<HTMLDivElement | null>).current = scroller as HTMLDivElement;
+      scrollContainerRef.current = scroller as HTMLDivElement;
       const handleScroll = () => onScroll?.();
       scroller.addEventListener('scroll', handleScroll);
       return () => {
         scroller.removeEventListener('scroll', handleScroll);
-        (scrollContainerRef as React.MutableRefObject<HTMLDivElement | null>).current = null;
+        scrollContainerRef.current = null;
       };
   }, [scrollContainerRef, onScroll]);
 
@@ -50,10 +50,10 @@ export function MarkdownEditor({
               isDark ? 'editor-pane-dark' : ''
             } ${className}`}>
                  <CodeMirror
-                   key={isDark ? 'dark' : 'light'}
                    value = {value}
                    height = "100%"
-                   extension = {extension}
+                   theme="none"
+                   extensions = {extension}
                    onChange={handleChange}
                    basicSetup={{
                      lineNumbers : true,

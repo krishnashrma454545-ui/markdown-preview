@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 type ToolbarProps = {
-  is: boolean,
+  isDark: boolean;
   onToggleTheme: () => void;
   syncScroll: boolean;
   onToggleSyncScroll: (value: boolean) => void;
@@ -91,7 +91,7 @@ export function Toolbar({
       title="View on Github"
       aria-label="View on Github"
     >
-      <GitHubIcon />
+      <Github />
     </a>
   ) : null;
 
@@ -201,11 +201,12 @@ export function Toolbar({
           </button>
             {githubLink}
         </div>
+      </div>
         <div className="border-t boder-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 px-4 md:px-6 py-2">
           <div className="flex flex-wrap items-center gap-3 md:gap-6 text-xs md:text-sm text-gray-600 dark:text-gray-400" >
             <span>{wordCount} words</span>
             <span>*</span>
-            <span>{charCount.toLocalString()} characters</span>
+            <span>{charCount.toLocaleString()} characters</span>
             <span>*</span>
             <span>{ lineCount} lines</span>
 

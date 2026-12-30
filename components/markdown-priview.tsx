@@ -5,11 +5,11 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 
-type MarkdownPriviewProps = {
+type MarkdownPreviewProps = {
   content: string;
   className?: string;
   previewRef?: React.RefObject<HTMLDivElement | null>;
-  onScroll?: (React.UIEvent<HTMLDivElement>) = void;
+  onScroll?: React.UIEventHandler<HTMLDivElement>;
 };
 
 export function MarkdownPreview({
@@ -22,7 +22,7 @@ export function MarkdownPreview({
   return (
     <div
       id="pdf-preview-source"
-      ref={previewRef as React.LegacyRef<HTMLDivElement>}
+      ref={previewRef}
       onScroll={onScroll}
       className={`markdown-preview markdown-body overflow-y-auto h-full ${className}`}
       role = "article"

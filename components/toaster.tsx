@@ -1,6 +1,6 @@
 'use client';
 
-import { Toaster as SonnarToaster } from 'sonner';
+import { Toaster as SonnerToaster } from 'sonner';
 
 export function Toastor() {
   return (
@@ -8,7 +8,7 @@ export function Toastor() {
       position="top-center"
       richColors
       closeButton
-      toastOption={{
+      toastOptions={{
         duration: 2500,
       }}
       />

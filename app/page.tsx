@@ -4,7 +4,7 @@ import { MarkdownPreview } from "@/components/markdown-priview";
 import { Toolbar } from "@/components/toolbar";
 import { ResizeableSplit } from "@/components/resizeable-split";
 import { useCallback, useRef, useState, useEffect } from "react";
-import Image from "next/image";
+import { Copy, Eye, Edit3 } from "lucide-react";
 import {
   DEFAULT_MARKDOWN,
   GITHUB_REPO_URL,
@@ -12,23 +12,23 @@ import {
   STORAGE_KEY_CONTENT,
   STORAGE_KEY_SYNC_SCROLL,
   STORAGE_KEY_THEME,
-  STORAGE_NAVBAR_EXPANDED,
+  STORAGE_KEY_NAVBAR_EXPANDED,
   CONFIRM_RESET_MESSAGE,
 } from '@/lib/constant';
-import { useLocalStorage } from '@/lib/use-local-storage';
-import { printTreeView } from "next/dist/build/utils";
+import { useHydratedState, useLocalStorage } from '@/lib/use-local-storage';
+import { toast } from "sonner";
+import { Toastor } from "@/components/toaster";
 
 const MD_BREAKPOINT = 768;
 
 function useIsMobile(): boolean {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useHydratedState(false, () => window.innerWidth < MD_BREAKPOINT);
   useEffect(() => {
     const mql = window.matchMedia(`(max-width: ${MD_BREAKPOINT - 1}px)`);
-    setIsMobile(mql.matches);
     const handler = () => setIsMobile(mql.matches);
     mql.addEventListener('change', handler);
     return () => mql.removeEventListener('change', handler);
-  }, []);
+  }, [setIsMobile]);
   return isMobile;
 }
 
@@ -51,12 +51,13 @@ function countLines(text: string): number {
 }
 
 export default function MarkdownLivePreviewPage() {
-  const [content, setContent] = useState(DEFAULT_MARKDOWN);
+  const [content, setContent] = useHydratedState(DEFAULT_MARKDOWN, () => getStoredContent() ?? DEFAULT_MARKDOWN);
   const [syncScroll, setSyncScroll] = useLocalStorage(
     `${STORAGE_NAMESPACE}: ${STORAGE_KEY_SYNC_SCROLL}`,
     false
   );
-  const [isDark, setDark] = useLocalStorage(
+  const [isDark, setDark] = useLocalStorage(`${STORAGE_NAMESPACE}:${STORAGE_KEY_THEME}`, true);
+  const [navbarExpanded, setNavbarExpanded] = useLocalStorage(
     `${STORAGE_NAMESPACE}:${STORAGE_KEY_NAVBAR_EXPANDED}`,
     true
   );
@@ -67,11 +68,6 @@ export default function MarkdownLivePreviewPage() {
   const editorScrollRef = useRef<HTMLDivElement | null>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const isUserScrollRef = useRef(false);
-
-  useEffect(() => {
-    const stored = getStoredContent();
-    if (stored) setContent(stored);
-  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -166,11 +162,11 @@ export default function MarkdownLivePreviewPage() {
       const opt = {
         margin: 12,
         filename: 'markdown-preview.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
+        image: { type: 'jpeg' as const, quality: 0.98 },
         html2canvas: {
           scale: 2,
           useCORS: true,
-          oneClone(cloneDoc: Document, clonedNode: HTMLElement) {
+          onclone(clonedDoc: Document, clonedNode: HTMLElement) {
             const root = clonedNode;
             if (root) {
               root.style.backgroundColor = '#fff';
@@ -222,6 +218,7 @@ export default function MarkdownLivePreviewPage() {
   const charCount = content.length;
   const lineCount = countLines(content);
 
+  const previewPane = <MarkdownPreview content={content} previewRef={previewRef} onScroll={handlePreviewScroll} />;
   const editorPane = (
     < div className="flex h-full flex-col border-3 border-gray-200 dark:border-gray-800">
       <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 px-4 md:px-6 py-3">
@@ -249,7 +246,8 @@ export default function MarkdownLivePreviewPage() {
   );
 
   return (
-    <div className={`flex h-screen flex-col ${isDark ? 'dark bg-gray-950' : 'bg-gray-50'}`}>
+    <div className={`flex h-screen flex-col ${isDark ? 'dark bg-gray-950 text-gray-100' : 'bg-gray-50 text-gray-900'}`}>
+      <Toastor />
       <Toolbar
         isDark={isDark}
         onToggleTheme={handleToggleTheme}
@@ -258,7 +256,7 @@ export default function MarkdownLivePreviewPage() {
         onReset={handleReset}
         onCopy={handleCopy}
         onExportPdf={handleExportPdf}
-        copyLable={copyLabel}
+        copyLabel={copyLabel}
         exportPdfLabel={isPdfExporting ?
           'Exporting..' : 'Export PDF'}
         wordCount={wordCount}
@@ -283,7 +281,7 @@ export default function MarkdownLivePreviewPage() {
             </button>
             <button
               type="button"
-              onClick{() => setMobileView('preview')}
+              onClick={() => setMobileView('preview')}
               className={`flex flex-1 items-center justify-center gap-2 py-3 text-sm font-medium transition-colors
                  ${mobileView === 'preview'
                   ? 'border-b-2 border-violet-600 text-violet-600 dark:border-violet-400 dark:text-violet-400'
@@ -299,13 +297,13 @@ export default function MarkdownLivePreviewPage() {
         {
           !isMobile ? (
             <div className="flex flex-1 min-h-0 w-full">
-              <ResizableSplit left={editorPane} right={previewPane} />
+              <ResizeableSplit left={editorPane} right={previewPane} />
             </div>
           ) : mobileView === 'editor' ? (
             <div className="h-full w-full flex flex-col">
               {editorPane}
             </div>
-          )}
+          ) : previewPane}
       </div>
     </div>
   );
